@@ -1,0 +1,86 @@
+{
+  "info": {
+    "_postman_id": "fe514923-26aa-4f5d-b03b-a13aef86783c",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58686208",
+    "_collection_link": "https://go.postman.co/collection/58686208-fe514923-26aa-4f5d-b03b-a13aef86783c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Current Weather by ZIP (Positive)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Статус код 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Есть поле coord с lon и lat\", function () {",
+              "    pm.expect(jsonData.coord).to.exist;",
+              "    pm.expect(jsonData.coord.lon).to.exist;",
+              "    pm.expect(jsonData.coord.lat).to.exist;",
+              "});",
+              "",
+              "const fields = [\"temp\", \"feels_like\", \"temp_min\", \"temp_max\",",
+              "\"pressure\", \"humidity\", \"sea_level\", \"grnd_level\"];",
+              "fields.forEach(function (field) {",
+              "    pm.test(\"main.\" + field + \" существует и больше 0\", function () {",
+              "        pm.expect(jsonData.main).to.have.property(field);",
+              "        pm.expect(jsonData.main[field]).to.be.a(\"number\");",
+              "        pm.expect(jsonData.main[field]).to.be.above(0);",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?zip=95050&units=imperial&appid=YOUR_API_KEY",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "zip",
+              "value": "95050"
+            },
+            {
+              "key": "units",
+              "value": "imperial"
+            },
+            {
+              "key": "appid",
+              "value": "YOUR_API_KEY"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
