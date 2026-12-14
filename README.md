@@ -7,7 +7,7 @@
   * `Bug_Reports` — оформленные отчёты о дефектах (включая `bug_001_login_error.md`).
 * **`02_API_Postman_Testing`** — тестирование REST API в Postman:
   * `OpenWeatherMap_API_Tests.postman_collection.json` — коллекция запросов к OpenWeatherMap API с JavaScript-автотестами (проверка статус-кода, структуры JSON и типов данных).
-* **`03_Mobile_Proxyman_SQL`** — практика анализа мобильного трафика (сниффинг запросов/ответов) и SQL-запросов к базам данных *(в процессе наполнения)*.
+* **`03_Mobile_Proxyman_SQL`** — практика анализа мобильного трафика на Android-эмуляторе: перехват HTTPS-запросов и мокирование ответов через **Proxyman** (`Map Local`).
 * **`templates`** — стандартизированные шаблоны тестовой документации (шаблон баг-репорта `bug_report_template.md` и др.).
 
 ## 🛠️ Инструменты и стек
