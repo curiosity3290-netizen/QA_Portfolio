@@ -4,7 +4,7 @@
 
 * **`01_Web_Testing_Checkout`** — функциональное тестирование веб-интерфейса (модуль авторизации и оформления заказа):
   * `Test_Cases` — позитивные и негативные тест-кейсы.
-  * `Bug_Reports` — оформленные отчёты о дефектах (включая `bug_001_login_error.md`).
+  * `Bug_Reports` – оформленные отчёты о дефектах (`bug_001_login_error.md`, `fqa_001_main_page_layout.md` – `fqa_004_targetologist_empty_page.md`, включая ошибки из консоли DevTools и проверку валидации форм).
 * **`02_API_Postman_Testing`** — тестирование REST API в Postman:
   * `OpenWeatherMap_API_Tests.postman_collection.json` — коллекция запросов к OpenWeatherMap API с JavaScript-автотестами (проверка статус-кода, структуры JSON и типов данных).
 * **`03_Mobile_Proxyman_SQL`** — практика анализа мобильного трафика на Android-эмуляторе: перехват HTTPS-запросов и мокирование ответов через **Proxyman** (`Map Local`).
