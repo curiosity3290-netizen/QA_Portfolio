@@ -51,7 +51,7 @@
 ---
 
 ## FT-9: Фильтрация по категории «Программирование»
-* **Предусловие:** Открыт браузер (Google Chrome), сайт: `https://new.synergyacademy.com/catalog`
+* **Предусловие:** Открыт браузер (Google Chrome), сайт: `test-portal.internal`
 * **Приоритет:** High | **Тип:** Other | **Поведение:** Positive
 
 | Шаг | Действие (Action) | Ожидаемый результат (Expected result) |
