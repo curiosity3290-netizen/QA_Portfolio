@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "fe514923-26aa-4f5d-b03b-a13aef86783c",
-    "name": "OpenWeatherMap",
+    "name": "OpenWeatherMap API Tests",
     "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "58686208",
@@ -76,6 +76,127 @@
             {
               "key": "appid",
               "value": "YOUR_API_KEY"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Weather - Inwalid Zip (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус код 404 Not Found\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"В теле ответа код 404 и сообщение city not found\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(String(jsonData.cod)).to.eql(\"404\");",
+              "    pm.expect(jsonData.message).to.include(\"city not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?zip=00000&units=imperial&appid=YOUR_API_KEY",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "zip",
+              "value": "00000"
+            },
+            {
+              "key": "units",
+              "value": "imperial"
+            },
+            {
+              "key": "appid",
+              "value": "YOUR_API_KEY"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Weather - Invalid API Key (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус код 401 Unauthorized\", function () {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test(\"В теле ответа указан код ошибки 401\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.cod).to.eql(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?zip=95050&units=imperial&appid=invalid_key_123",
+          "protocol": "https",
+          "host": [
+            "api",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "zip",
+              "value": "95050"
+            },
+            {
+              "key": "units",
+              "value": "imperial"
+            },
+            {
+              "key": "appid",
+              "value": "invalid_key_123"
             }
           ]
         }
